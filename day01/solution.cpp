@@ -40,5 +40,36 @@ int main()
     std::cout<< max2 <<" "<< arr[max2] <<std::endl;
     std::cout<< max3 <<" "<< arr[max3] <<std::endl;
 
-    std::cout<< "the multiplied ids are " << max1 * max2 * max3 << std::endl;
+    std::cout<< "the multiplied maximum ids are " << max1 * max2 * max3 << std::endl;
+
+    int min1{max1};
+    int min2{max2};
+    int min3{max3};
+
+    for (int i = 0; i < 1000; i++)
+    {       
+        if(arr[i] > 0)
+        {
+            if(arr[i] < arr[min3])
+            {
+                min1 = min2;
+                min2 = min3;
+                min3 = i;
+            }
+            else if(arr[i] < arr[min2])
+            {
+                min1 = min2;
+                min2 = i;
+            }
+            else if(arr[i] < arr[min1])
+            {
+                min1 = i;
+            }
+        }
+    }
+    std::cout<< min1 <<" "<< arr[min1] <<std::endl;
+    std::cout<< min2 <<" "<< arr[min2] <<std::endl;
+    std::cout<< min3 <<" "<< arr[min3] <<std::endl;
+
+    std::cout<< "the multiplied minimum ids are " << min1 * min2 * min3 << std::endl;
 }
